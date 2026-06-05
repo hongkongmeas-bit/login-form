@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMS – Employee Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+ 
+  <!-- ════════════ LOGIN SCREEN ════════════ -->
+   
+  <div class="screen active" id="login-screen">
+    <div class="login-left">
+      <div class="login-form-area">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              <line x1="12" y1="12" x2="12" y2="16"/>
+              <line x1="10" y1="14" x2="14" y2="14"/>
+            </svg>
+          </div>
+          EMS
+        </div>
+ 
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to access the Employee Management System</p>
+ 
+        <div class="field">
+          <label for="login-email">Employee ID / Email</label>
+          <input type="text" id="login-email" placeholder="Enter your employee ID or email" />
+        </div>
+ 
+        <div class="field">
+          <label for="login-pw">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="login-pw" placeholder="Enter your password" />
+            <button class="toggle-pw" data-target="login-pw" type="button">
+              <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+ 
+        <div class="row-between">
+          <label class="remember">
+            <input type="checkbox" /> Remember Me
+          </label>
+          <button class="link" id="to-forgot">Forgot Password?</button>
+        </div>
+ 
+        <button class="btn" id="login-btn">Sign In</button>
+      </div>
+ 
+      <p class="footer-copy">© 2026 Employee Management System. All rights reserved.</p>
+    </div>
+ 
+    <div class="login-right">
+      <img
+        src="https://www.eduopinions.com/wp-content/uploads/2023/01/Working-in-Ireland.jpg"
+        alt="Office team working"
+      />
+      <div class="login-right-text">
+        <h3>Streamline Your Workforce</h3>
+        <p>Manage employees, track performance, and optimize HR operations all in one place.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ════════════ FORGOT PASSWORD SCREEN ════════════ -->
+
+  <div class="screen" id="forgot-screen">
+    <div class="card-wrapper">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+            <line x1="12" y1="12" x2="12" y2="16"/>
+            <line x1="10" y1="14" x2="14" y2="14"/>
+          </svg>
+        </div>
+        EMS
+      </div>
+ 
+      <button class="back-link" id="forgot-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Login
+      </button>
+ 
+      <h1>Forgot Password?</h1>
+      <p class="subtitle">Enter your employee email to receive a verification code.</p>
+ 
+      <div class="field">
+        <label for="forgot-email">Email Address</label>
+        <input type="email" id="forgot-email" placeholder="your.email@company.com" />
+      </div>
+ 
+      <button class="btn" id="send-otp-btn">Send OTP</button>
+    </div>
+  </div>
+ 
+  <!-- ════════════ VERIFY OTP SCREEN ════════════ -->
+
+  <div class="screen" id="otp-screen">
+    <div class="card-wrapper">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+            <line x1="12" y1="12" x2="12" y2="16"/>
+            <line x1="10" y1="14" x2="14" y2="14"/>
+          </svg>
+        </div>
+        EMS
+      </div>
+ 
+      <button class="back-link" id="otp-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+ 
+      <h1>Verify Your Identity</h1>
+      <p class="subtitle">
+        Enter the 6-digit verification code sent to
+        <strong id="otp-email-display">your email</strong>
+      </p>
+ 
+      <div class="otp-boxes" id="otp-boxes">
+        <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" />
+        <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" />
+        <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" />
+        <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" />
+        <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" />
+        <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" />
+      </div>
+ 
+      <button class="btn" id="verify-btn">Verify</button>
+ 
+      <p class="resend-row">
+        Resend code in <span class="timer" id="timer">01:30</span>
+      </p>
+    </div>
+  </div>
+ 
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
